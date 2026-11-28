@@ -272,3 +272,7 @@ En React, la prop key sert à identifier chaque élément d'une liste : sans ell
 ## 2026-11-27
 
 SSRF : quand une appli récupère une URL que tu lui fournis (avatar, aperçu de lien, webhook), elle peut être trompée pour appeler ses propres services internes (169.254.169.254 pour les métadonnées cloud, localhost, intranet). En bug bounty, teste avec une URL vers ton propre serveur pour confirmer que la requête sort bien du serveur, puis essaie les plages privées. Règle d'or : ne jamais cibler un service interne réel, une simple preuve de connexion suffit, et signale-le vite — une SSRF peut mener à une fuite de clés cloud.
+
+## 2026-11-28
+
+git stash, c'est le tiroir temporaire de git : quand tu dois changer de branche en urgence sans committer un travail à moitié fini, git stash le met de côté proprement, et git stash pop le remet en place après. Pense à git stash list pour voir ce qui dort dans le tiroir, et évite d'y laisser des choses pendant des semaines — un stash oublié, c'est du travail perdu. Pour garder le contexte, ajoute un message : git stash push -m "WIP formulaire login".
