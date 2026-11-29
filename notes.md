@@ -276,3 +276,7 @@ SSRF : quand une appli récupère une URL que tu lui fournis (avatar, aperçu de
 ## 2026-11-28
 
 git stash, c'est le tiroir temporaire de git : quand tu dois changer de branche en urgence sans committer un travail à moitié fini, git stash le met de côté proprement, et git stash pop le remet en place après. Pense à git stash list pour voir ce qui dort dans le tiroir, et évite d'y laisser des choses pendant des semaines — un stash oublié, c'est du travail perdu. Pour garder le contexte, ajoute un message : git stash push -m "WIP formulaire login".
+
+## 2026-11-29
+
+Une Content Security Policy (CSP) bien réglée bloque la plupart des XSS : l'en-tête Content-Security-Policy dit au navigateur d'où charger scripts, styles et images, et interdit le reste. En audit, on vérifie si la politique autorise 'unsafe-inline' ou des sources trop larges comme * : si oui, un payload injecté peut s'exécuter. Côté dev, commencer strict avec default-src 'self', puis n'ouvrir que ce qui est vraiment nécessaire.
