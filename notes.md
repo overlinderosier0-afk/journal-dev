@@ -280,3 +280,7 @@ git stash, c'est le tiroir temporaire de git : quand tu dois changer de branche 
 ## 2026-11-29
 
 Une Content Security Policy (CSP) bien réglée bloque la plupart des XSS : l'en-tête Content-Security-Policy dit au navigateur d'où charger scripts, styles et images, et interdit le reste. En audit, on vérifie si la politique autorise 'unsafe-inline' ou des sources trop larges comme * : si oui, un payload injecté peut s'exécuter. Côté dev, commencer strict avec default-src 'self', puis n'ouvrir que ce qui est vraiment nécessaire.
+
+## 2026-11-30
+
+Injection SQL : ne jamais concaténer une entrée utilisateur dans une requête. Une valeur comme ' OR '1'='1 peut contourner un login ou vider une table. La parade est simple : requêtes paramétrées (placeholders) partout, côté serveur, et principe du moindre privilège pour le compte base de données — un compte qui ne fait que lire ne peut pas supprimer.
