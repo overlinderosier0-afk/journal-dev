@@ -284,3 +284,7 @@ Une Content Security Policy (CSP) bien réglée bloque la plupart des XSS : l'en
 ## 2026-11-30
 
 Injection SQL : ne jamais concaténer une entrée utilisateur dans une requête. Une valeur comme ' OR '1'='1 peut contourner un login ou vider une table. La parade est simple : requêtes paramétrées (placeholders) partout, côté serveur, et principe du moindre privilège pour le compte base de données — un compte qui ne fait que lire ne peut pas supprimer.
+
+## 2026-12-01
+
+Sur l'ESP32, le watchdog est un garde-fou : si ton code se bloque plus de quelques secondes (boucle infinie, Wi-Fi qui attend indéfiniment), il redémarre la carte tout seul. En développement, il peut te surprendre avec des reboots « Task watchdog got triggered » — souvent c'est un delay() trop long ou une tâche qui ne rend jamais la main. La bonne habitude : découper le travail en petites étapes et laisser respirer la boucle principale.
