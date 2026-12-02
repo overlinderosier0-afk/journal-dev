@@ -288,3 +288,7 @@ Injection SQL : ne jamais concaténer une entrée utilisateur dans une requête.
 ## 2026-12-01
 
 Sur l'ESP32, le watchdog est un garde-fou : si ton code se bloque plus de quelques secondes (boucle infinie, Wi-Fi qui attend indéfiniment), il redémarre la carte tout seul. En développement, il peut te surprendre avec des reboots « Task watchdog got triggered » — souvent c'est un delay() trop long ou une tâche qui ne rend jamais la main. La bonne habitude : découper le travail en petites étapes et laisser respirer la boucle principale.
+
+## 2026-12-02
+
+git cherry-pick permet de récupérer un seul commit d'une autre branche sans tout fusionner : pratique pour rapatrier un correctif urgent sur main ou une branche de release. La commande : git cherry-pick <hash-du-commit>. Si un conflit apparaît, on le résout comme un merge classique, puis git cherry-pick --continue ; en cas d'erreur, git cherry-pick --abort annule tout proprement. À utiliser avec parcimonie : trop de cherry-picks créent des doublons dans l'historique, un rebase ou un merge reste plus propre quand on veut toute une série de commits.
