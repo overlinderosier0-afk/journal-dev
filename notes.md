@@ -292,3 +292,7 @@ Sur l'ESP32, le watchdog est un garde-fou : si ton code se bloque plus de quelqu
 ## 2026-12-02
 
 git cherry-pick permet de récupérer un seul commit d'une autre branche sans tout fusionner : pratique pour rapatrier un correctif urgent sur main ou une branche de release. La commande : git cherry-pick <hash-du-commit>. Si un conflit apparaît, on le résout comme un merge classique, puis git cherry-pick --continue ; en cas d'erreur, git cherry-pick --abort annule tout proprement. À utiliser avec parcimonie : trop de cherry-picks créent des doublons dans l'historique, un rebase ou un merge reste plus propre quand on veut toute une série de commits.
+
+## 2026-12-03
+
+Sur ESP32, surveiller la tension de sa batterie se fait avec un pont diviseur : la broche ADC ne tolère que 3,3 V max, donc on ramène la tension batterie (7,4 V, 5 V…) dans cette plage avec deux résistances, et on active l’atténuation 11 dB (analogSetAttenuation(ADC_11db)) pour mesurer jusqu’à ~3,3 V. Penser à étalonner la mesure une fois avec un multimètre, car l’ADC de l’ESP32 n’est pas parfaitement linéaire aux extrémités.
