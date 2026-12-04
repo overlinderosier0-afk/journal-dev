@@ -296,3 +296,7 @@ git cherry-pick permet de récupérer un seul commit d'une autre branche sans to
 ## 2026-12-03
 
 Sur ESP32, surveiller la tension de sa batterie se fait avec un pont diviseur : la broche ADC ne tolère que 3,3 V max, donc on ramène la tension batterie (7,4 V, 5 V…) dans cette plage avec deux résistances, et on active l’atténuation 11 dB (analogSetAttenuation(ADC_11db)) pour mesurer jusqu’à ~3,3 V. Penser à étalonner la mesure une fois avec un multimètre, car l’ADC de l’ESP32 n’est pas parfaitement linéaire aux extrémités.
+
+## 2026-12-04
+
+Besoin de travailler sur deux branches en même temps sans faire de stash ? git worktree ajoute un second dossier lié au même dépôt : git worktree add ../mon-projet-hotfix hotfix. Chaque dossier a sa propre branche et son propre état, sans toucher au travail en cours. Pour nettoyer ensuite : git worktree remove ../mon-projet-hotfix, puis git worktree prune pour effacer les références orphelines.
