@@ -300,3 +300,7 @@ Sur ESP32, surveiller la tension de sa batterie se fait avec un pont diviseur : 
 ## 2026-12-04
 
 Besoin de travailler sur deux branches en même temps sans faire de stash ? git worktree ajoute un second dossier lié au même dépôt : git worktree add ../mon-projet-hotfix hotfix. Chaque dossier a sa propre branche et son propre état, sans toucher au travail en cours. Pour nettoyer ensuite : git worktree remove ../mon-projet-hotfix, puis git worktree prune pour effacer les références orphelines.
+
+## 2026-12-05
+
+En JavaScript, une fonction async qui plante sans try/catch laisse une promesse rejetée silencieuse : l'erreur n'apparaît qu'en console et le code après l'appel continue comme si de rien n'était. Entourer l'await d'un try/catch (ou ajouter .catch() à l'appel) permet d'afficher un message clair à l'utilisateur et de ne pas laisser l'app dans un état incohérent. Règle simple : chaque await qui touche le réseau ou une donnée externe mérite son try/catch.
