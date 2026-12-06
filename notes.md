@@ -304,3 +304,7 @@ Besoin de travailler sur deux branches en même temps sans faire de stash ? git 
 ## 2026-12-05
 
 En JavaScript, une fonction async qui plante sans try/catch laisse une promesse rejetée silencieuse : l'erreur n'apparaît qu'en console et le code après l'appel continue comme si de rien n'était. Entourer l'await d'un try/catch (ou ajouter .catch() à l'appel) permet d'afficher un message clair à l'utilisateur et de ne pas laisser l'app dans un état incohérent. Règle simple : chaque await qui touche le réseau ou une donnée externe mérite son try/catch.
+
+## 2026-12-06
+
+Perdu un commit après un reset --hard ou une mauvaise manip ? git reflog liste tous les mouvements de HEAD, même ceux qui ne sont plus dans l'historique. On retrouve le SHA du commit perdu, puis git checkout <sha> ou git reset --hard <sha> pour le récupérer. Avant de paniquer : tant qu'aucun nettoyage agressif n'a eu lieu, le commit est souvent encore là.
