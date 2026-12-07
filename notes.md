@@ -311,4 +311,4 @@ Perdu un commit après un reset --hard ou une mauvaise manip ? git reflog liste 
 
 ## 2026-12-07
 
---help
+Les en-têtes de sécurité HTTP : en bug bounty comme en dev web, un site sans Strict-Transport-Security, X-Content-Type-Options: nosniff ou X-Frame-Options laisse passer des attaques simples (clickjacking, MIME sniffing, downgrade HTTPS). On les vérifie en une commande : curl -I https://site.com. Côté dev, les ajouter prend cinq minutes dans la config du serveur ou un middleware, et ça ferme toute une classe de failles.
