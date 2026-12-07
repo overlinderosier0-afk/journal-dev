@@ -308,3 +308,7 @@ En JavaScript, une fonction async qui plante sans try/catch laisse une promesse 
 ## 2026-12-06
 
 Perdu un commit après un reset --hard ou une mauvaise manip ? git reflog liste tous les mouvements de HEAD, même ceux qui ne sont plus dans l'historique. On retrouve le SHA du commit perdu, puis git checkout <sha> ou git reset --hard <sha> pour le récupérer. Avant de paniquer : tant qu'aucun nettoyage agressif n'a eu lieu, le commit est souvent encore là.
+
+## 2026-12-07
+
+--help
