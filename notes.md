@@ -312,3 +312,7 @@ Perdu un commit après un reset --hard ou une mauvaise manip ? git reflog liste 
 ## 2026-12-07
 
 Les en-têtes de sécurité HTTP : en bug bounty comme en dev web, un site sans Strict-Transport-Security, X-Content-Type-Options: nosniff ou X-Frame-Options laisse passer des attaques simples (clickjacking, MIME sniffing, downgrade HTTPS). On les vérifie en une commande : curl -I https://site.com. Côté dev, les ajouter prend cinq minutes dans la config du serveur ou un middleware, et ça ferme toute une classe de failles.
+
+## 2026-12-08
+
+Aujourd'hui : l'injection SQL reste l'une des failles les plus courantes — concaténer une entrée utilisateur dans une requête, c'est laisser l'attaquant réécrire la requête. La parade est simple : requêtes paramétrées (placeholders) partout, jamais de concaténation, et un compte base de données avec le minimum de droits. En bug bounty, un champ de recherche ou de login qui renvoie une erreur SQL est souvent le premier indice.
