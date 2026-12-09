@@ -316,3 +316,7 @@ Les en-têtes de sécurité HTTP : en bug bounty comme en dev web, un site sans 
 ## 2026-12-08
 
 Aujourd'hui : l'injection SQL reste l'une des failles les plus courantes — concaténer une entrée utilisateur dans une requête, c'est laisser l'attaquant réécrire la requête. La parade est simple : requêtes paramétrées (placeholders) partout, jamais de concaténation, et un compte base de données avec le minimum de droits. En bug bounty, un champ de recherche ou de login qui renvoie une erreur SQL est souvent le premier indice.
+
+## 2026-12-09
+
+Ne jamais commiter de secrets dans git : une clé API ou un mot de passe poussé sur GitHub reste dans l'historique même si on supprime le fichier après. La règle : mettre les secrets dans un fichier .env, ignoré par .gitignore, et ne commiter qu'un .env.example avec des valeurs fictives. Si un secret a fuité, le supprimer du code ne suffit pas, il faut le révoquer et en générer un nouveau.
