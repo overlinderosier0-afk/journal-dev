@@ -320,3 +320,7 @@ Aujourd'hui : l'injection SQL reste l'une des failles les plus courantes — con
 ## 2026-12-09
 
 Ne jamais commiter de secrets dans git : une clé API ou un mot de passe poussé sur GitHub reste dans l'historique même si on supprime le fichier après. La règle : mettre les secrets dans un fichier .env, ignoré par .gitignore, et ne commiter qu'un .env.example avec des valeurs fictives. Si un secret a fuité, le supprimer du code ne suffit pas, il faut le révoquer et en générer un nouveau.
+
+## 2026-12-10
+
+En bug bounty, avant de tester une API à l'aveugle, cherche sa documentation : /swagger.json, /openapi.json, /api/docs ou /graphql exposent souvent la liste complète des endpoints, leurs paramètres et les rôles attendus. Une route documentée mais oubliée dans les contrôles d'accès, c'est parfois une IDOR ou un accès admin qui t'attend — alors passe la doc au peigne fin avant de fuzzer.
