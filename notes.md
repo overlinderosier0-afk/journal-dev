@@ -324,3 +324,7 @@ Ne jamais commiter de secrets dans git : une clé API ou un mot de passe poussé
 ## 2026-12-10
 
 En bug bounty, avant de tester une API à l'aveugle, cherche sa documentation : /swagger.json, /openapi.json, /api/docs ou /graphql exposent souvent la liste complète des endpoints, leurs paramètres et les rôles attendus. Une route documentée mais oubliée dans les contrôles d'accès, c'est parfois une IDOR ou un accès admin qui t'attend — alors passe la doc au peigne fin avant de fuzzer.
+
+## 2026-12-11
+
+Aujourd'hui : l'IDOR, un classique du bug bounty. Quand une URL contient un identifiant (ex. /user/123/profile), essaie de changer le numéro : si tu accèdes aux données d'un autre compte sans être bloqué, c'est une faille. Toujours tester avec deux comptes, et ne jamais modifier ni supprimer les données d'autrui — la preuve, c'est la lecture, pas la casse.
