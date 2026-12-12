@@ -328,3 +328,9 @@ En bug bounty, avant de tester une API à l'aveugle, cherche sa documentation : 
 ## 2026-12-11
 
 Aujourd'hui : l'IDOR, un classique du bug bounty. Quand une URL contient un identifiant (ex. /user/123/profile), essaie de changer le numéro : si tu accèdes aux données d'un autre compte sans être bloqué, c'est une faille. Toujours tester avec deux comptes, et ne jamais modifier ni supprimer les données d'autrui — la preuve, c'est la lecture, pas la casse.
+
+## 2026-12-12
+
+Sur un PCA9685, les servos doivent être alimentés par une source 5 V capable de fournir assez de courant, pas par le régulateur de la carte ESP32.
+Garder une masse commune entre l'alimentation des servos, le PCA9685 et l'ESP32, sinon les signaux PWM deviennent instables.
+Si les servos tremblent ou si la carte redémarre, mesurer la tension pendant le mouvement : une chute de tension explique souvent le problème.
