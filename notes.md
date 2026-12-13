@@ -334,3 +334,7 @@ Aujourd'hui : l'IDOR, un classique du bug bounty. Quand une URL contient un iden
 Sur un PCA9685, les servos doivent être alimentés par une source 5 V capable de fournir assez de courant, pas par le régulateur de la carte ESP32.
 Garder une masse commune entre l'alimentation des servos, le PCA9685 et l'ESP32, sinon les signaux PWM deviennent instables.
 Si les servos tremblent ou si la carte redémarre, mesurer la tension pendant le mouvement : une chute de tension explique souvent le problème.
+
+## 2026-12-13
+
+Supabase : activer Row Level Security sur chaque table dès sa création, sinon n'importe qui avec la clé anon peut lire les données. Une policy doit dire précisément qui peut lire ou écrire, par exemple seulement l'utilisateur connecté pour ses propres lignes. Tester ensuite avec un compte normal, pas avec la clé service_role qui contourne toutes les règles.
