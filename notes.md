@@ -338,3 +338,7 @@ Si les servos tremblent ou si la carte redémarre, mesurer la tension pendant le
 ## 2026-12-13
 
 Supabase : activer Row Level Security sur chaque table dès sa création, sinon n'importe qui avec la clé anon peut lire les données. Une policy doit dire précisément qui peut lire ou écrire, par exemple seulement l'utilisateur connecté pour ses propres lignes. Tester ensuite avec un compte normal, pas avec la clé service_role qui contourne toutes les règles.
+
+## 2026-12-14
+
+En React Native, pour une longue liste, mieux vaut FlatList qu'un simple map dans une ScrollView : FlatList ne rend que les éléments visibles à l'écran, donc ça reste fluide même avec beaucoup de données. Penser aussi à un keyExtractor stable basé sur l'id de chaque élément, pas sur l'index, pour éviter les re-rendus bizarres quand la liste change.
