@@ -342,3 +342,9 @@ Supabase : activer Row Level Security sur chaque table dès sa création, sinon 
 ## 2026-12-14
 
 En React Native, pour une longue liste, mieux vaut FlatList qu'un simple map dans une ScrollView : FlatList ne rend que les éléments visibles à l'écran, donc ça reste fluide même avec beaucoup de données. Penser aussi à un keyExtractor stable basé sur l'id de chaque élément, pas sur l'index, pour éviter les re-rendus bizarres quand la liste change.
+
+## 2026-12-15
+
+Avant d'envoyer une photo depuis un téléphone, la redimensionner et la compresser côté client change tout : upload plus rapide, moins de données mobiles consommées et stockage moins cher.
+Garder une largeur maximale raisonnable, par exemple 1080 px, suffit pour un fil d'actualité.
+L'utilisateur voit la même image, mais le serveur reçoit un fichier bien plus léger.
