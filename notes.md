@@ -348,3 +348,9 @@ En React Native, pour une longue liste, mieux vaut FlatList qu'un simple map dan
 Avant d'envoyer une photo depuis un téléphone, la redimensionner et la compresser côté client change tout : upload plus rapide, moins de données mobiles consommées et stockage moins cher.
 Garder une largeur maximale raisonnable, par exemple 1080 px, suffit pour un fil d'actualité.
 L'utilisateur voit la même image, mais le serveur reçoit un fichier bien plus léger.
+
+## 2026-12-16
+
+En JavaScript, le spread {...objet} ne copie que le premier niveau : les objets imbriqués restent partagés avec l'original.
+Modifier une propriété imbriquée sur la copie peut donc changer aussi l'original, un piège classique dans l'état React.
+Pour une vraie copie profonde d'un objet simple, structuredClone(objet) évite ce partage silencieux.
