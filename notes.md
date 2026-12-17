@@ -354,3 +354,9 @@ L'utilisateur voit la même image, mais le serveur reçoit un fichier bien plus 
 En JavaScript, le spread {...objet} ne copie que le premier niveau : les objets imbriqués restent partagés avec l'original.
 Modifier une propriété imbriquée sur la copie peut donc changer aussi l'original, un piège classique dans l'état React.
 Pour une vraie copie profonde d'un objet simple, structuredClone(objet) évite ce partage silencieux.
+
+## 2026-12-17
+
+Quand un module I2C ne répond pas, je lance d'abord un scanner I2C pour lister les adresses détectées sur le bus.
+Si rien n'apparaît, le souci vient souvent du câblage SDA/SCL, de l'alimentation ou des résistances de pull-up, pas du code.
+Ça évite de déboguer une bibliothèque alors que le matériel n'est même pas vu par la carte.
