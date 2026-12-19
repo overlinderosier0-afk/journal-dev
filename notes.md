@@ -360,3 +360,8 @@ Pour une vraie copie profonde d'un objet simple, structuredClone(objet) évite c
 Quand un module I2C ne répond pas, je lance d'abord un scanner I2C pour lister les adresses détectées sur le bus.
 Si rien n'apparaît, le souci vient souvent du câblage SDA/SCL, de l'alimentation ou des résistances de pull-up, pas du code.
 Ça évite de déboguer une bibliothèque alors que le matériel n'est même pas vu par la carte.
+
+## 2026-12-19
+
+SSRF : quand une appli récupère une URL fournie par l'utilisateur côté serveur, tester si elle accepte des adresses internes (localhost, IP privées) au lieu de se limiter aux domaines attendus.
+Côté défense, une liste blanche de domaines et le blocage des IP privées après résolution DNS évitent que le serveur devienne un relais vers le réseau interne.
