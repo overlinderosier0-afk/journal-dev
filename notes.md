@@ -365,3 +365,7 @@ Si rien n'apparaît, le souci vient souvent du câblage SDA/SCL, de l'alimentati
 
 SSRF : quand une appli récupère une URL fournie par l'utilisateur côté serveur, tester si elle accepte des adresses internes (localhost, IP privées) au lieu de se limiter aux domaines attendus.
 Côté défense, une liste blanche de domaines et le blocage des IP privées après résolution DNS évitent que le serveur devienne un relais vers le réseau interne.
+
+## 2026-12-20
+
+Sur ESP32 ou Arduino, un bouton mécanique rebondit pendant quelques millisecondes : sans debounce, un seul appui peut être compté plusieurs fois. La solution simple : ignorer les changements pendant 30 à 50 ms après la première détection, avec millis() plutôt qu'un delay() bloquant. Ça évite les doubles déclenchements dans les menus et les compteurs.
