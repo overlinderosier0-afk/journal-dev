@@ -369,3 +369,9 @@ Côté défense, une liste blanche de domaines et le blocage des IP privées apr
 ## 2026-12-20
 
 Sur ESP32 ou Arduino, un bouton mécanique rebondit pendant quelques millisecondes : sans debounce, un seul appui peut être compté plusieurs fois. La solution simple : ignorer les changements pendant 30 à 50 ms après la première détection, avec millis() plutôt qu'un delay() bloquant. Ça évite les doubles déclenchements dans les menus et les compteurs.
+
+## 2026-12-21
+
+En React, tout ce qui peut se calculer à partir des props ou d'un autre state n'a pas besoin d'un state séparé.
+Par exemple, un total ou une liste filtrée se recalcule pendant le rendu, au lieu d'être synchronisé avec un useEffect.
+Moins de states, c'est moins de risques de valeurs incohérentes à l'écran.
