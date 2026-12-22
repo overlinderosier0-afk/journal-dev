@@ -375,3 +375,7 @@ Sur ESP32 ou Arduino, un bouton mécanique rebondit pendant quelques millisecond
 En React, tout ce qui peut se calculer à partir des props ou d'un autre state n'a pas besoin d'un state séparé.
 Par exemple, un total ou une liste filtrée se recalcule pendant le rendu, au lieu d'être synchronisé avec un useEffect.
 Moins de states, c'est moins de risques de valeurs incohérentes à l'écran.
+
+## 2026-12-22
+
+Accessibilité web : un élément cliquable devrait être un vrai bouton ou un vrai lien, pas une div avec un onClick. Le bouton est focusable au clavier, réagit à Entrée et Espace, et les lecteurs d'écran l'annoncent correctement. C'est plus simple que de réimplémenter tout ça à la main sur une div.
