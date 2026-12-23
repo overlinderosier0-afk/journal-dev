@@ -379,3 +379,8 @@ Moins de states, c'est moins de risques de valeurs incohérentes à l'écran.
 ## 2026-12-22
 
 Accessibilité web : un élément cliquable devrait être un vrai bouton ou un vrai lien, pas une div avec un onClick. Le bouton est focusable au clavier, réagit à Entrée et Espace, et les lecteurs d'écran l'annoncent correctement. C'est plus simple que de réimplémenter tout ça à la main sur une div.
+
+## 2026-12-23
+
+Quand un module externe se comporte bizarrement avec un ESP32, je vérifie d'abord la masse commune : sans GND partagé, les signaux n'ont pas de référence et les lectures deviennent incohérentes.
+C'est un contrôle de deux minutes qui évite de chercher un bug dans le code alors que le problème est dans le câblage.
