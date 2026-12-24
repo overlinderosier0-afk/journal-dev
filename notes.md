@@ -384,3 +384,9 @@ Accessibilité web : un élément cliquable devrait être un vrai bouton ou un v
 
 Quand un module externe se comporte bizarrement avec un ESP32, je vérifie d'abord la masse commune : sans GND partagé, les signaux n'ont pas de référence et les lectures deviennent incohérentes.
 C'est un contrôle de deux minutes qui évite de chercher un bug dans le code alors que le problème est dans le câblage.
+
+## 2026-12-24
+
+Cache navigateur : les fichiers buildés par Vite ont un hash dans leur nom, donc on peut les servir avec Cache-Control: immutable et un max-age long, le navigateur ne les retélécharge pas à chaque visite.
+À l'inverse, index.html doit rester en no-cache, sinon les utilisateurs gardent une vieille version qui pointe vers des fichiers qui n'existent plus.
+C'est un petit réglage côté serveur ou CDN qui rend les visites suivantes beaucoup plus rapides.
