@@ -390,3 +390,7 @@ C'est un contrôle de deux minutes qui évite de chercher un bug dans le code al
 Cache navigateur : les fichiers buildés par Vite ont un hash dans leur nom, donc on peut les servir avec Cache-Control: immutable et un max-age long, le navigateur ne les retélécharge pas à chaque visite.
 À l'inverse, index.html doit rester en no-cache, sinon les utilisateurs gardent une vieille version qui pointe vers des fichiers qui n'existent plus.
 C'est un petit réglage côté serveur ou CDN qui rend les visites suivantes beaucoup plus rapides.
+
+## 2026-12-25
+
+En bug bounty, la page « mot de passe oublié » peut révéler quels emails ont un compte : si le message change selon que l'adresse existe ou non, c'est de l'énumération de comptes. Le bon comportement, c'est toujours la même réponse neutre, du type « si un compte existe, un email vient d'être envoyé ». Pense aussi à vérifier le temps de réponse, parfois il trahit la même info que le message.
