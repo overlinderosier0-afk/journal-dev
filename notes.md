@@ -394,3 +394,9 @@ C'est un petit réglage côté serveur ou CDN qui rend les visites suivantes bea
 ## 2026-12-25
 
 En bug bounty, la page « mot de passe oublié » peut révéler quels emails ont un compte : si le message change selon que l'adresse existe ou non, c'est de l'énumération de comptes. Le bon comportement, c'est toujours la même réponse neutre, du type « si un compte existe, un email vient d'être envoyé ». Pense aussi à vérifier le temps de réponse, parfois il trahit la même info que le message.
+
+## 2026-12-26
+
+Astuce git : quand un bug apparaît sans qu'on sache d'où il vient, git bisect fait une recherche binaire dans l'historique.
+On marque un commit bon et un commit mauvais, git propose celui du milieu à chaque étape, et on arrive vite au commit coupable.
+Beaucoup plus rapide que relire les diffs un par un, surtout quand le projet a grandi.
