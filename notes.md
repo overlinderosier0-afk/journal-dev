@@ -400,3 +400,7 @@ En bug bounty, la page « mot de passe oublié » peut révéler quels emails on
 Astuce git : quand un bug apparaît sans qu'on sache d'où il vient, git bisect fait une recherche binaire dans l'historique.
 On marque un commit bon et un commit mauvais, git propose celui du milieu à chaque étape, et on arrive vite au commit coupable.
 Beaucoup plus rapide que relire les diffs un par un, surtout quand le projet a grandi.
+
+## 2026-12-27
+
+Petit réflexe avec fetch : toujours prévoir un timeout avec AbortController, sinon une requête bloquée peut laisser l'interface en chargement pour toujours. On crée le contrôleur, on passe son signal à fetch, et on appelle abort() après quelques secondes si rien ne répond. Penser aussi à annuler la requête quand le composant se démonte : ça évite de mettre à jour un écran déjà fermé.
