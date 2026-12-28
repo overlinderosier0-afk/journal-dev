@@ -404,3 +404,9 @@ Beaucoup plus rapide que relire les diffs un par un, surtout quand le projet a g
 ## 2026-12-27
 
 Petit réflexe avec fetch : toujours prévoir un timeout avec AbortController, sinon une requête bloquée peut laisser l'interface en chargement pour toujours. On crée le contrôleur, on passe son signal à fetch, et on appelle abort() après quelques secondes si rien ne répond. Penser aussi à annuler la requête quand le composant se démonte : ça évite de mettre à jour un écran déjà fermé.
+
+## 2026-12-28
+
+Petit réflexe avant de corriger un bug : le reproduire d'abord avec le cas le plus simple possible, puis noter les étapes exactes.
+Une fois le correctif en place, refaire le même test pour vérifier qu'il a bien disparu.
+Ça évite de corriger au hasard et ça donne une preuve claire si le bug revient plus tard.
