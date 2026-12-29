@@ -410,3 +410,9 @@ Petit réflexe avec fetch : toujours prévoir un timeout avec AbortController, s
 Petit réflexe avant de corriger un bug : le reproduire d'abord avec le cas le plus simple possible, puis noter les étapes exactes.
 Une fois le correctif en place, refaire le même test pour vérifier qu'il a bien disparu.
 Ça évite de corriger au hasard et ça donne une preuve claire si le bug revient plus tard.
+
+## 2026-12-29
+
+Sur ESP32, une interruption doit rester très courte : je mets juste un drapeau volatile à true dans l'ISR, puis je traite l'événement dans loop().
+Éviter Serial.println() et delay() dans l'interruption, sinon on risque des blocages difficiles à comprendre.
+C'est simple, mais ça rend le code beaucoup plus stable quand un bouton ou un capteur déclenche souvent.
