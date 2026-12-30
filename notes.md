@@ -416,3 +416,9 @@ Une fois le correctif en place, refaire le même test pour vérifier qu'il a bie
 Sur ESP32, une interruption doit rester très courte : je mets juste un drapeau volatile à true dans l'ISR, puis je traite l'événement dans loop().
 Éviter Serial.println() et delay() dans l'interruption, sinon on risque des blocages difficiles à comprendre.
 C'est simple, mais ça rend le code beaucoup plus stable quand un bouton ou un capteur déclenche souvent.
+
+## 2026-12-30
+
+Petit rappel XSS : quand j'affiche du texte venu d'un utilisateur, je dois l'insérer comme texte, pas comme HTML.
+En JavaScript, textContent est plus sûr que innerHTML pour ça, et en React, afficher {valeur} échappe déjà le contenu.
+Le danger revient surtout avec dangerouslySetInnerHTML, à éviter sauf si le HTML a été nettoyé avant.
