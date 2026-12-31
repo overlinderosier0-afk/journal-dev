@@ -422,3 +422,9 @@ C'est simple, mais ça rend le code beaucoup plus stable quand un bouton ou un c
 Petit rappel XSS : quand j'affiche du texte venu d'un utilisateur, je dois l'insérer comme texte, pas comme HTML.
 En JavaScript, textContent est plus sûr que innerHTML pour ça, et en React, afficher {valeur} échappe déjà le contenu.
 Le danger revient surtout avec dangerouslySetInnerHTML, à éviter sauf si le HTML a été nettoyé avant.
+
+## 2026-12-31
+
+Avec Firebase, cacher un bouton dans l'interface ne protège rien : n'importe qui peut appeler l'API directement.
+La vraie protection, ce sont les règles de sécurité Firestore, qui vérifient qui écrit quoi côté serveur.
+Bon réflexe : tester ses règles avec l'émulateur avant de déployer, en essayant les cas qui doivent être refusés.
