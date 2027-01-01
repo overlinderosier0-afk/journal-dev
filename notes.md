@@ -428,3 +428,7 @@ Le danger revient surtout avec dangerouslySetInnerHTML, à éviter sauf si le HT
 Avec Firebase, cacher un bouton dans l'interface ne protège rien : n'importe qui peut appeler l'API directement.
 La vraie protection, ce sont les règles de sécurité Firestore, qui vérifient qui écrit quoi côté serveur.
 Bon réflexe : tester ses règles avec l'émulateur avant de déployer, en essayant les cas qui doivent être refusés.
+
+## 2027-01-01
+
+Petit rappel du jour : dans un projet Vite ou React, toute variable qui commence par VITE_ finit dans le code envoyé au navigateur, donc elle est publique. Les clés secrètes doivent rester côté serveur, jamais dans le front. Avant de publier, je vérifie ce que contient le build, pas seulement le code source.
