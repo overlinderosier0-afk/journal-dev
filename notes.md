@@ -432,3 +432,7 @@ Bon réflexe : tester ses règles avec l'émulateur avant de déployer, en essay
 ## 2027-01-01
 
 Petit rappel du jour : dans un projet Vite ou React, toute variable qui commence par VITE_ finit dans le code envoyé au navigateur, donc elle est publique. Les clés secrètes doivent rester côté serveur, jamais dans le front. Avant de publier, je vérifie ce que contient le build, pas seulement le code source.
+
+## 2027-01-02
+
+Sur un formulaire de connexion, limiter les tentatives par compte et par adresse IP évite les attaques par force brute. Un délai progressif après quelques échecs vaut mieux qu'un blocage définitif, qui peut servir à verrouiller le compte de quelqu'un d'autre. Et le message d'erreur doit rester générique : ne jamais dire si c'est l'email ou le mot de passe qui est faux.
